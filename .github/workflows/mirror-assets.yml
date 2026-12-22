@@ -1,0 +1,93 @@
+name: Mirror PolTrain packages and models to GitHub Releases
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror-group:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: fixed-packages
+            title: "PolTrain Fixed Packages (fairseq wheels)"
+            items: |
+              fairseq-0.12.3-cp311-cp311-linux_x86_64.whl|https://github.com/Politrees/PolTrain/releases/download/fixed-packages/fairseq-0.12.3-cp311-cp311-linux_x86_64.whl
+              fairseq-0.12.3-cp311-cp311-win_amd64.whl|https://github.com/Politrees/PolTrain/releases/download/fixed-packages/fairseq-0.12.3-cp311-cp311-win_amd64.whl
+              fairseq-0.12.3-cp312-cp312-linux_x86_64.whl|https://github.com/Politrees/PolTrain/releases/download/fixed-packages/fairseq-0.12.3-cp312-cp312-linux_x86_64.whl
+              fairseq-0.12.3-cp312-cp312-win_amd64.whl|https://github.com/Politrees/PolTrain/releases/download/fixed-packages/fairseq-0.12.3-cp312-cp312-win_amd64.whl
+          - tag: models-v1
+            title: "PolTrain Base Models (predictors & contentvec)"
+            items: |
+              rmvpe.pt|https://huggingface.co/Politrees/RVC_resources/resolve/main/predictors/rmvpe.pt
+              hpa-rmvpe.pt|https://huggingface.co/Politrees/RVC_resources/resolve/main/predictors/hpa-rmvpe.pt
+              contentvec_base.pt|https://huggingface.co/Politrees/RVC_resources/resolve/main/embedders/pytorch/contentvec_base.pt
+          - tag: pretrain-default
+            title: "PolTrain Pretrain - Default (32k/40k/48k)"
+            items: |
+              f0D32k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/32k/Default/f0D32k.pth
+              f0G32k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/32k/Default/f0G32k.pth
+              f0D40k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/40k/Default/f0D40k.pth
+              f0G40k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/40k/Default/f0G40k.pth
+              f0D48k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/48k/Default/f0D48k.pth
+              f0G48k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/48k/Default/f0G48k.pth
+          - tag: pretrain-snowie
+            title: "PolTrain Pretrain - Snowie v3.1 (32k/40k/48k)"
+            items: |
+              D_SnowieV3.1_32k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/32k/Snowie/D_SnowieV3.1_32k.pth
+              G_SnowieV3.1_32k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/32k/Snowie/G_SnowieV3.1_32k.pth
+              D_SnowieV3.1_40k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/40k/Snowie/D_SnowieV3.1_40k.pth
+              G_SnowieV3.1_40k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/40k/Snowie/G_SnowieV3.1_40k.pth
+              D_SnowieV3.1_48k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/48k/Snowie/D_SnowieV3.1_48k.pth
+              G_SnowieV3.1_48k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/48k/Snowie/G_SnowieV3.1_48k.pth
+          - tag: pretrain-titan
+            title: "PolTrain Pretrain - TITAN-Medium (32k/40k/48k)"
+            items: |
+              D-f032k-TITAN-Medium.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/32k/TITAN/D-f032k-TITAN-Medium.pth
+              G-f032k-TITAN-Medium.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/32k/TITAN/G-f032k-TITAN-Medium.pth
+              D-f040k-TITAN-Medium.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/40k/TITAN/D-f040k-TITAN-Medium.pth
+              G-f040k-TITAN-Medium.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/40k/TITAN/G-f040k-TITAN-Medium.pth
+              D-f048k-TITAN-Medium.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/48k/TITAN/D-f048k-TITAN-Medium.pth
+              G-f048k-TITAN-Medium.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/48k/TITAN/G-f048k-TITAN-Medium.pth
+          - tag: pretrain-klm
+            title: "PolTrain Pretrain - KLM v4.3 x3 (32k/40k/48k)"
+            items: |
+              D_KLM43_X3_32k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/32k/KLM/D_KLM43_X3_32k.pth
+              G_KLM43_X3_32k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/32k/KLM/G_KLM43_X3_32k.pth
+              D_KLM43_X3_40k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/40k/KLM/D_KLM43_X3_40k.pth
+              G_KLM43_X3_40k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/40k/KLM/G_KLM43_X3_40k.pth
+              D_KLM43_X3_48k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/48k/KLM/D_KLM43_X3_48k.pth
+              G_KLM43_X3_48k.pth|https://huggingface.co/Politrees/RVC_resources/resolve/main/pretrained/v2/48k/KLM/G_KLM43_X3_48k.pth
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ matrix.tag }}
+      TITLE: ${{ matrix.title }}
+    steps:
+      - name: Mirror group assets
+        env:
+          ITEMS: ${{ matrix.items }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "${{ github.repository }}" --title "$TITLE" --notes "Self-hosted mirror for PolTrain."
+
+          EXISTING=$(gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq '.assets[].name')
+          mkdir -p /tmp/mirror
+
+          while IFS='|' read -r asset url; do
+            [ -z "$asset" ] && continue
+            if echo "$EXISTING" | grep -qx "$asset"; then
+              echo "SKIP $asset (already uploaded)"
+              continue
+            fi
+            echo "Downloading $asset ..."
+            curl -fL --retry 3 --retry-delay 2 -sS -o "/tmp/mirror/$asset" "$url"
+            echo "Uploading $asset to $TAG ..."
+            gh release upload "$TAG" "/tmp/mirror/$asset" --repo "${{ github.repository }}" --clobber
+            rm -f "/tmp/mirror/$asset"
+          done <<< "$ITEMS"
+          echo "Done mirroring $TAG!"
