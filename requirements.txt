@@ -22,8 +22,8 @@ scikit-learn>=1.3.0
 omegaconf>=2.3.0
 
 # --- Fairseq ---
-https://github.com/Politrees/PolTrain/releases/download/fixed-packages/fairseq-0.12.3-cp312-cp312-linux_x86_64.whl; python_version=="3.12" and platform_system=="Linux"
-https://github.com/Politrees/PolTrain/releases/download/fixed-packages/fairseq-0.12.3-cp311-cp311-linux_x86_64.whl; python_version=="3.11" and platform_system=="Linux"
+https://github.com/aalabay396-tech/PolTrain/releases/download/fixed-packages/fairseq-0.12.3-cp312-cp312-linux_x86_64.whl; python_version=="3.12" and platform_system=="Linux"
+https://github.com/aalabay396-tech/PolTrain/releases/download/fixed-packages/fairseq-0.12.3-cp311-cp311-linux_x86_64.whl; python_version=="3.11" and platform_system=="Linux"
 fairseq==0.12.2; python_version<"3.11"
 
 # --- Viz ---

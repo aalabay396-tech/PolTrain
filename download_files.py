@@ -3,8 +3,8 @@ import os
 import requests
 from tqdm import tqdm
 
-PREDICTORS = "https://huggingface.co/Politrees/RVC_resources/resolve/main/predictors/"
-EMBEDDERS = "https://huggingface.co/Politrees/RVC_resources/resolve/main/embedders/pytorch/"
+PREDICTORS = "https://github.com/aalabay396-tech/PolTrain/releases/download/models-v1/"
+EMBEDDERS = "https://github.com/aalabay396-tech/PolTrain/releases/download/models-v1/"
 
 PREDICTORS_DIR = os.path.join(os.getcwd(), "rvc", "models", "predictors")
 EMBEDDERS_DIR = os.path.join(os.getcwd(), "rvc", "models", "embedders")
